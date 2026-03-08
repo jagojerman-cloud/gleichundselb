@@ -51,6 +51,12 @@ background:#9cff9c;
 background:#ff9c9c;
 }
 
+.correctAnswer{
+margin-left:10px;
+font-weight:bold;
+color:#006600;
+}
+
 button{
 margin-top:20px;
 padding:12px 25px;
@@ -62,6 +68,7 @@ background:#0077ff;
 color:white;
 box-shadow:0 6px #004a99;
 transition:0.2s;
+margin-right:10px;
 }
 
 button:hover{
@@ -92,32 +99,30 @@ font-weight:bold;
 <b>derselbe / dieselbe / dasselbe</b> oder  
 <b>der gleiche / die gleiche / das gleiche</b>.</p>
 
-<div class="question">1. Peter und ich haben <input id="q1"> Lehrer für Deutsch.</div>
-<div class="question">2. Ich sehe jeden Tag <input id="q2"> Mann an der Bushaltestelle.</div>
-<div class="question">3. Wir wohnen im <input id="q3"> Haus wie unsere Großeltern früher.</div>
-<div class="question">4. Er hat mir <input id="q4"> Buch gegeben, das ich gestern gesehen habe.</div>
-<div class="question">5. Maria trägt heute <input id="q5"> Kleid wie gestern.</div>
-<div class="question">6. Die Zwillinge haben oft <input id="q6"> Probleme in der Schule.</div>
-<div class="question">7. Wir fahren jedes Jahr in <input id="q7"> Hotel im Urlaub.</div>
-<div class="question">8. Ich habe gestern <input id="q8"> Film gesehen wie du.</div>
-<div class="question">9. Die Kinder spielen mit <input id="q9"> Ball.</div>
-<div class="question">10. Sie haben <input id="q10"> Idee gehabt.</div>
-<div class="question">11. Wir haben gestern <input id="q11"> Restaurant besucht wie letzte Woche.</div>
-<div class="question">12. Paul sitzt immer auf <input id="q12"> Platz im Klassenzimmer.</div>
-<div class="question">13. Die Studenten lesen <input id="q13"> Artikel für den Kurs.</div>
-<div class="question">14. Ich habe mit <input id="q14"> Person gesprochen wie du.</div>
-<div class="question">15. Wir haben heute <input id="q15"> Aufgabe wie gestern.</div>
-
+<div class="question">1. Peter und ich haben <input id="q1"><span id="a1"></span> Lehrer für Deutsch.</div>
+<div class="question">2. Ich sehe jeden Tag <input id="q2"><span id="a2"></span> Mann an der Bushaltestelle.</div>
+<div class="question">3. Wir wohnen im <input id="q3"><span id="a3"></span> Haus wie unsere Großeltern früher.</div>
+<div class="question">4. Er hat mir <input id="q4"><span id="a4"></span> Buch gegeben, das ich gestern gesehen habe.</div>
+<div class="question">5. Maria trägt heute <input id="q5"><span id="a5"></span> Kleid wie gestern.</div>
+<div class="question">6. Die Zwillinge haben oft <input id="q6"><span id="a6"></span> Probleme in der Schule.</div>
+<div class="question">7. Wir fahren jedes Jahr in <input id="q7"><span id="a7"></span> Hotel im Urlaub.</div>
+<div class="question">8. Ich habe gestern <input id="q8"><span id="a8"></span> Film gesehen wie du.</div>
+<div class="question">9. Die Kinder spielen mit <input id="q9"><span id="a9"></span> Ball.</div>
+<div class="question">10. Sie haben <input id="q10"><span id="a10"></span> Idee gehabt.</div>
+<div class="question">11. Wir haben gestern <input id="q11"><span id="a11"></span> Restaurant besucht wie letzte Woche.</div>
+<div class="question">12. Paul sitzt immer auf <input id="q12"><span id="a12"></span> Platz im Klassenzimmer.</div>
+<div class="question">13. Der Schüler macht <input id="q13"><span id="a13"></span> Fehler in dieser Aufgabe.</div>
+<div class="question">14. Ich habe mit <input id="q14"><span id="a14"></span> Person gesprochen wie du.</div>
+<div class="question">15. Wir haben heute <input id="q15"><span id="a15"></span> Aufgabe wie gestern.</div>
 
 <button onclick="checkAnswers()">Antwort prüfen</button>
+<button onclick="resetQuiz()">Erneut versuchen</button>
 
 <div class="result" id="result"></div>
 
 </div>
 
 <script>
-
-function checkAnswers(){
 
 let answers = {
 q1:"denselben",
@@ -132,11 +137,12 @@ q9:"demselben",
 q10:"dieselbe",
 q11:"das gleiche",
 q12:"demselben",
-q13:"den gleichen",
+q13:"denselben",
 q14:"derselben",
 q15:"die gleiche"
 };
 
+function checkAnswers(){
 
 let score = 0;
 
@@ -144,20 +150,40 @@ for(let key in answers){
 
 let input = document.getElementById(key);
 let user = input.value.trim().toLowerCase();
+let num = key.replace("q","");
 
 if(user === answers[key]){
 input.classList.remove("wrong");
 input.classList.add("correct");
+document.getElementById("a"+num).innerHTML = " ✅";
 score++;
 }else{
 input.classList.remove("correct");
 input.classList.add("wrong");
+document.getElementById("a"+num).innerHTML = " → richtige Antwort: <span class='correctAnswer'>" + answers[key] + "</span>";
 }
 
 }
 
 document.getElementById("result").innerHTML =
 "Richtige Antworten: " + score + " / 15";
+
+}
+
+function resetQuiz(){
+
+for(let key in answers){
+
+let input = document.getElementById(key);
+let num = key.replace("q","");
+
+input.value="";
+input.classList.remove("correct","wrong");
+
+document.getElementById("a"+num).innerHTML="";
+}
+
+document.getElementById("result").innerHTML="";
 
 }
 
