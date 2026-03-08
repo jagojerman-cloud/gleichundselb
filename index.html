@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Deutsch Übung – derselbe oder der gleiche</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: skyblue;
+padding:40px;
+}
+
+h1{
+text-align:center;
+color:#003366;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+max-width:900px;
+margin:auto;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+.question{
+margin:15px 0;
+font-size:18px;
+}
+
+input{
+padding:8px;
+font-size:16px;
+border-radius:6px;
+border:2px solid #ccc;
+transition:0.3s;
+}
+
+input:hover{
+border-color:#0077ff;
+}
+
+.correct{
+background:#9cff9c;
+}
+
+.wrong{
+background:#ff9c9c;
+}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+background:#0077ff;
+color:white;
+box-shadow:0 6px #004a99;
+transition:0.2s;
+}
+
+button:hover{
+background:#3399ff;
+}
+
+button:active{
+box-shadow:0 2px #004a99;
+transform:translateY(4px);
+}
+
+.result{
+font-size:20px;
+margin-top:20px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Lückentext Übung</h1>
+
+<p><b>Anweisung:</b> Ergänze die Lücken mit der richtigen Form von  
+<b>derselbe / dieselbe / dasselbe</b> oder  
+<b>der gleiche / die gleiche / das gleiche</b>.</p>
+
+<div class="question">1. Peter und ich haben <input id="q1"> Lehrer für Deutsch.</div>
+<div class="question">2. Ich sehe jeden Tag <input id="q2"> Mann an der Bushaltestelle.</div>
+<div class="question">3. Wir wohnen im <input id="q3"> Haus wie unsere Großeltern früher.</div>
+<div class="question">4. Er hat mir <input id="q4"> Buch gegeben, das ich gestern gesehen habe.</div>
+<div class="question">5. Maria trägt heute <input id="q5"> Kleid wie gestern.</div>
+<div class="question">6. Die Zwillinge haben oft <input id="q6"> Probleme in der Schule.</div>
+<div class="question">7. Wir fahren jedes Jahr in <input id="q7"> Hotel im Urlaub.</div>
+<div class="question">8. Ich habe gestern <input id="q8"> Film gesehen wie du.</div>
+<div class="question">9. Die Kinder spielen mit <input id="q9"> Ball.</div>
+<div class="question">10. Sie haben <input id="q10"> Idee gehabt.</div>
+<div class="question">11. Wir haben gestern <input id="q11"> Restaurant besucht wie letzte Woche.</div>
+<div class="question">12. Paul sitzt immer auf <input id="q12"> Platz im Klassenzimmer.</div>
+<div class="question">13. Die Studenten lesen <input id="q13"> Artikel für den Kurs.</div>
+<div class="question">14. Ich habe mit <input id="q14"> Person gesprochen wie du.</div>
+<div class="question">15. Wir haben heute <input id="q15"> Aufgabe wie gestern.</div>
+
+
+<button onclick="checkAnswers()">Antwort prüfen</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+function checkAnswers(){
+
+let answers = {
+q1:"denselben",
+q2:"denselben",
+q3:"selben",
+q4:"das gleiche",
+q5:"das gleiche",
+q6:"die gleichen",
+q7:"dasselbe",
+q8:"den gleichen",
+q9:"demselben",
+q10:"dieselbe",
+q11:"das gleiche",
+q12:"demselben",
+q13:"den gleichen",
+q14:"derselben",
+q15:"die gleiche"
+};
+
+
+let score = 0;
+
+for(let key in answers){
+
+let input = document.getElementById(key);
+let user = input.value.trim().toLowerCase();
+
+if(user === answers[key]){
+input.classList.remove("wrong");
+input.classList.add("correct");
+score++;
+}else{
+input.classList.remove("correct");
+input.classList.add("wrong");
+}
+
+}
+
+document.getElementById("result").innerHTML =
+"Richtige Antworten: " + score + " / 15";
+
+}
+
+</script>
+
+</body>
+</html>
